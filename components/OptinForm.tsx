@@ -13,7 +13,6 @@ export default function OptinForm({ buttonText, formId }: OptinFormProps) {
   const [error, setError]   = useState('')
   const [loading, setLoading] = useState(false)
   const router = useRouter()
-
   function isValid(e: string) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.trim())
   }
@@ -21,11 +20,11 @@ export default function OptinForm({ buttonText, formId }: OptinFormProps) {
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (!isValid(email)) {
-      setLoading(true)
+      setLoading(false)
       setError('Please enter a valid email address.')
       return
     }
-
+  setLoading(true)
   const res = await fetch("/api/subscribe", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -39,23 +38,6 @@ export default function OptinForm({ buttonText, formId }: OptinFormProps) {
 
   setLoading(false);
     setError('')
-
-    /**
-     * ── Wire to your ESP here ──
-     *
-     * ConvertKit example:
-     *   await fetch(`https://api.convertkit.com/v3/forms/YOUR_FORM_ID/subscribe`, {
-     *     method: 'POST',
-     *     headers: { 'Content-Type': 'application/json' },
-     *     body: JSON.stringify({ api_key: process.env.NEXT_PUBLIC_CK_API_KEY, email }),
-     *   })
-     *
-     * Or create app/api/subscribe/route.ts to keep API keys server-side:
-     *   await fetch('/api/subscribe', {
-     *     method: 'POST',
-     *     body: JSON.stringify({ email }),
-     *   })
-     */
 
     router.push('/thank-you')
   }
